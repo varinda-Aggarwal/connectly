@@ -12,6 +12,7 @@ import Trash from "./pages/Trash";
 import ContactForm from "./pages/ContactForm";
 import ContactDetails from "./pages/ContactDetails";
 import Dashboard from "./pages/Dashboard";
+import PublicContactCard from "./pages/PublicContactCard";
 const queryClient = new QueryClient();
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
         <AuthProvider>
           <Routes>
             <Route path="/" element={<Landing />} />
+            <Route path="/share/:token" element={<PublicContactCard />} />
             <Route path="/login" element={<GuestRoute><Login /></GuestRoute>} />
              <Route path="/signup" element={<GuestRoute><Signup /></GuestRoute>} />
             <Route
