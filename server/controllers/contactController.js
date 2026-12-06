@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import Contact from "../models/Contact.js";
+import ContactShare from "../models/ContactShare.js";
 import Followup from "../models/Followup.js";
 import Interaction from "../models/Interaction.js";
 import { deleteFromCloudinary } from "../middleware/upload.js";
@@ -238,6 +239,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const removeContactForever = async (contact) => {
   await Followup.deleteMany({ contactId: contact._id });
   await Interaction.deleteMany({ contactId: contact._id });
+  await ContactShare.deleteMany({ contactId: contact._id });
   await deleteFromCloudinary(contact.photoPublicId);
   await contact.deleteOne();
 };
