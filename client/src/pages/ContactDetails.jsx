@@ -1,4 +1,5 @@
 import InteractionTimeline from "../components/InteractionTimeline";
+import ShareContactModal from "../components/ShareContactModal";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -12,6 +13,7 @@ import {
   Pencil,
   Phone,
   Plus,
+  QrCode,
   Star,
   Trash2,
 } from "lucide-react";
@@ -60,6 +62,7 @@ export default function ContactDetails() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [showShareModal, setShowShareModal] = useState(false);
   const [showFollowupForm, setShowFollowupForm] = useState(false);
   const [followupNote, setFollowupNote] = useState("");
   const [followupDueAt, setFollowupDueAt] = useState("");
@@ -248,6 +251,12 @@ export default function ContactDetails() {
               >
                 <Pencil size={16} /> Edit
               </Link>
+              <button
+                onClick={() => setShowShareModal(true)}
+                className="flex items-center gap-2 rounded-xl border border-line bg-card px-4 py-2.5 text-sm font-medium text-ink transition hover:bg-primary-soft"
+              >
+                <QrCode size={16} /> Share
+              </button>
               <button
                 onClick={() => setConfirmDelete(true)}
                 className="flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-50"
@@ -497,6 +506,15 @@ export default function ContactDetails() {
           {/* Interaction history */}
           <InteractionTimeline contactId={contact._id} lastContactedAt={contact.lastContactedAt} />
         </div>
+      )}
+
+      {/* Share modal */}
+      {contact && (
+        <ShareContactModal
+          contact={contact}
+          isOpen={showShareModal}
+          onClose={() => setShowShareModal(false)}
+        />
       )}
 
       {/* Delete popup */}

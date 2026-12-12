@@ -8,6 +8,7 @@ import csvRoutes from "./routes/csvRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
 import followupRoutes from "./routes/followupRoutes.js";
 import interactionRoutes from "./routes/interactionRoutes.js";
+import shareRoutes from "./routes/shareRoutes.js";
 import { notFound, errorHandler } from "./middleware/errorHandler.js";
 import { purgeExpiredTrash } from "./controllers/contactController.js";
 
@@ -23,6 +24,7 @@ app.use("/api/contacts", contactRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/followups", followupRoutes);
 app.use("/api", interactionRoutes);
+app.use("/api/share", shareRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
