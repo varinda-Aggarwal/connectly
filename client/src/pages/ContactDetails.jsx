@@ -113,7 +113,7 @@ export default function ContactDetails() {
       createFollowup({
         contactId: id,
         note: followupNote,
-        dueAt: followupDueAt,
+        dueAt: new Date(followupDueAt).toISOString(),
       }),
     onSuccess: () => {
       setFollowupNote("");
@@ -136,7 +136,7 @@ export default function ContactDetails() {
     mutationFn: () =>
       updateFollowup(editingFollowupId, {
         note: followupNote,
-        dueAt: followupDueAt,
+        dueAt: new Date(followupDueAt).toISOString(),
       }),
     onSuccess: () => {
       setEditingFollowupId(null);
